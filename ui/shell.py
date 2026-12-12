@@ -60,7 +60,7 @@ def render_application(service: InvestigationService) -> None:
         """,
         unsafe_allow_html=True,
     )
-    st.sidebar.caption("SIH PS 26190 · Core Document Management Platform")
+    st.sidebar.caption("Core Document Management Platform")
 
     page = st.sidebar.radio("Navigation", MODULES, label_visibility="collapsed")
 
@@ -71,14 +71,14 @@ def render_application(service: InvestigationService) -> None:
     st.sidebar.markdown(
         f"""
         <div class="user-badge">
-            <div style="font-weight:600; font-size:0.85rem; color:#e6edf3;">👤 {user.username}</div>
+            <div style="font-weight:600; font-size:0.85rem; color:#e6edf3;"> {user.username}</div>
             <div style="font-size:0.75rem; color:#42b9c6; font-weight:500;">{user.role}</div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    if st.sidebar.button("🚪 Logout", use_container_width=True):
+    if st.sidebar.button(" Logout", use_container_width=True):
         if service.audit:
             service.audit.record(user.username, "LOGOUT", "session", "Success")
         for key in ("authenticated_user", "pending_user", "selected_doc_id", "selected_case_id"):
@@ -91,7 +91,7 @@ def render_application(service: InvestigationService) -> None:
         st.sidebar.success("Security & Data Validated")
     else:
         st.sidebar.warning("Attention Required")
-    st.sidebar.caption("PS 26189 Intelligence Layer: Active")
+    st.sidebar.caption("Intelligence Layer: Active")
 
     pages = {
         "Dashboard": _dashboard,
@@ -124,7 +124,7 @@ def _render_login(service: InvestigationService) -> None:
         <div class="login-shell">
             <div style="font-size:2.6rem; margin-bottom:0.5rem;">🛡️</div>
             <h1 style="margin:0 0 0.25rem; font-size:1.8rem; color:#e6edf3;">Secure Digital Document Management System</h1>
-            <p style="color:#8b9aaa; font-size:0.95rem; margin:0 0 1.5rem;">Legal & Investigation Document Assurance Platform · SIH PS 26190</p>
+            <p style="color:#8b9aaa; font-size:0.95rem; margin:0 0 1.5rem;">Legal & Investigation Document Assurance Platform</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -132,7 +132,7 @@ def _render_login(service: InvestigationService) -> None:
 
     # Demo Quick Login Selector for Judges & Evaluators
     with st.container(border=True):
-        st.markdown("### 🚀 Fast Demo Access (Evaluation Mode)")
+        st.markdown("### Fast Demo Access (Evaluation Mode)")
         st.caption("Select a predefined role to test authentication, permissions, and RBAC boundaries instantly:")
         demo_cols = st.columns([3, 1])
         demo_role = demo_cols[0].selectbox(
@@ -192,7 +192,7 @@ def _render_login(service: InvestigationService) -> None:
         st.error("The MFA code is invalid or expired.")
 
     # Helpful hint for local testing
-    with st.expander("🔑 Current Demo TOTP Code (Local Testing Helper)"):
+    with st.expander("Current Demo TOTP Code (Local Testing Helper)"):
         st.code(_totp(user.totp_secret), language="text")
 
     if st.button("← Back to login"):
@@ -419,12 +419,12 @@ def _cases(service: InvestigationService, user: User) -> None:
 
     # Tabs inside Case Container
     tab_docs, tab_audit, tab_rbac, tab_integ, tab_vers, tab_intel = st.tabs([
-        "📄 Documents",
-        "📜 Audit History",
-        "👥 Access & Permissions",
-        "🛡️ Integrity Status",
-        "🔄 Version History",
-        "🧠 Advanced Intelligence",
+        "Documents",
+        "Audit History",
+        "Access & Permissions",
+        "Integrity Status",
+        "Version History",
+        "Advanced Intelligence",
     ])
 
     case_docs = service.documents.for_case(selected_cid) if service.documents else []
@@ -535,7 +535,7 @@ def _documents(service: InvestigationService, user: User) -> None:
     cases = service.cases.cases() if service.cases else []
 
     # Upload Expander
-    with st.expander("📄 Upload New Legal / Investigation Document", expanded=len(docs) == 0):
+    with st.expander("Upload New Legal / Investigation Document", expanded=len(docs) == 0):
         _render_upload_form(service, user)
 
     st.divider()
@@ -693,11 +693,11 @@ def _render_document_workspace(service: InvestigationService, user: User, doc: d
 
     # Document Sub-Tabs
     t_prev, t_ver, t_rev, t_share, t_audit = st.tabs([
-        "👁️ Preview & Content",
-        "🔄 Version Control",
-        "⚖️ Review & Approval",
-        "🤝 Collaboration & Sharing",
-        "📜 Document Audit Trail",
+        " Preview & Content",
+        " Version Control",
+        " Review & Approval",
+        " Collaboration & Sharing",
+        " Document Audit Trail",
     ])
 
     with t_prev:
@@ -841,7 +841,7 @@ def _search(service: InvestigationService, user: User) -> None:
     cases = service.cases.cases() if service.cases else []
 
     # Search Bar & Facets
-    query = st.text_input("🔍 Search Query", placeholder="Enter keywords, entity names, phone numbers, vehicle numbers, or legal terms...")
+    query = st.text_input("Search Query", placeholder="Enter keywords, entity names, phone numbers, vehicle numbers, or legal terms...")
 
     c1, c2, c3, c4 = st.columns(4)
     sel_case = c1.selectbox("Case", ["All Cases"] + [c["case_id"] for c in cases])
@@ -982,22 +982,22 @@ def _integrity(service: InvestigationService, user: User) -> None:
             if st.button("Run Verification Check", type="primary", key="run-verify-btn"):
                 report = service.verify_document_integrity(chk_id, user)
                 if report["verified"]:
-                    st.success("✅ INTEGRITY VERIFIED: Current file hash perfectly matches the cryptographic record.")
+                    st.success(" INTEGRITY VERIFIED: Current file hash perfectly matches the cryptographic record.")
                 else:
-                    st.error("🚨 INTEGRITY VIOLATION DETECTED: Disk content does not match stored cryptographic hash!")
+                    st.error("INTEGRITY VIOLATION DETECTED: Disk content does not match stored cryptographic hash!")
 
             # Live Demonstration Tamper Simulation Tool
             st.divider()
-            st.markdown("#### 🧪 Evaluator Demonstration: Live Tamper Detection Simulation")
+            st.markdown("####  Evaluator Demonstration: Live Tamper Detection Simulation")
             st.caption("Demonstrate tamper detection live: simulate unauthorized modification on disk and verify that the system flags it instantly.")
 
             t_col1, t_col2 = st.columns(2)
-            if t_col1.button("⚠️ Simulate Unauthorized File Modification", key="sim-tamper-btn"):
+            if t_col1.button("Simulate Unauthorized File Modification", key="sim-tamper-btn"):
                 service.simulate_document_tampering(chk_id, user)
                 st.warning("Simulated modification applied to file on disk. Click 'Run Verification Check' above to see the tamper alert.")
                 st.rerun()
 
-            if t_col2.button("✅ Restore Original Clean File", key="restore-clean-btn"):
+            if t_col2.button("Restore Original Clean File", key="restore-clean-btn"):
                 service.restore_document_tampering(chk_id, user)
                 st.success("Clean original file restored from backup. Integrity re-verified.")
                 st.rerun()
@@ -1009,12 +1009,12 @@ def _integrity(service: InvestigationService, user: User) -> None:
 
     ledger = service.documents.ledger() if service.documents else []
     if ledger:
-        if st.button("🔗 Verify Entire Ledger Chain Integrity", type="primary"):
+        if st.button(" Verify Entire Ledger Chain Integrity", type="primary"):
             res = service.documents.verify_ledger(user.username)
             if res["valid"]:
-                st.success(f"✅ {res['status']}: All {res['blocks']} blocks cryptographically verified.")
+                st.success(f" {res['status']}: All {res['blocks']} blocks cryptographically verified.")
             else:
-                st.error(f"🚨 {res['status']}")
+                st.error(f" {res['status']}")
 
         l_rows = []
         for b in ledger[::-1]:
@@ -1111,11 +1111,11 @@ def _advanced_intelligence(service: InvestigationService, user: User) -> None:
     )
 
     t_graph, t_entities, t_analytics, t_cross, t_leads = st.tabs([
-        "🌐 Investigation Network Graph",
-        "🔍 Entity Explorer",
-        "📊 Network Analysis & Centrality",
-        "🔗 Cross-Case Intelligence",
-        "💡 Investigative Leads Queue",
+        " Investigation Network Graph",
+        " Entity Explorer",
+        " Network Analysis & Centrality",
+        " Cross-Case Intelligence",
+        " Investigative Leads Queue",
     ])
 
     with t_graph:
